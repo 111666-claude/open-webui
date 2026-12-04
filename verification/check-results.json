@@ -1,0 +1,668 @@
+{
+  "all_passed": true,
+  "hermetic_import": true,
+  "scenario_count": 10,
+  "passed_scenarios": 10,
+  "results": [
+    {
+      "scenario": "happy_31_pages_url",
+      "passed": true,
+      "hermetic_import": true,
+      "error": null,
+      "checks": [
+        {
+          "name": "loader.load() returned documents",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "upload batch count/sizes match 30-page plan",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "uploaded batch filenames are page-range splits",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "one OCR request per batch",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "OCR batch first markers follow original page order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "remote batch files deleted after processing",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "document count equals original page count",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "metadata page indices are global 0..N-1 in order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "page labels are global 1..N in order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "total_pages metadata is the original PDF page count",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "all merged docs carry batch-merge marker",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "page markers appear exactly once and in original order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no duplicate page markers",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "every page has exactly one qualified image reference",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "qualified image references are globally unique",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no colliding bare per-batch image references remain",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "image reference page prefixes cover every original page",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "ocr_images metadata ids match rewritten references",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "ocr_images retain original per-batch ids",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "OCR payload keeps default model and image flag",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "scenario": "happy_61_pages_url",
+      "passed": true,
+      "hermetic_import": true,
+      "error": null,
+      "checks": [
+        {
+          "name": "loader.load() returned documents",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "upload batch count/sizes match 30-page plan",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "uploaded batch filenames are page-range splits",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "one OCR request per batch",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "OCR batch first markers follow original page order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "remote batch files deleted after processing",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "document count equals original page count",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "metadata page indices are global 0..N-1 in order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "page labels are global 1..N in order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "total_pages metadata is the original PDF page count",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "all merged docs carry batch-merge marker",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "page markers appear exactly once and in original order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no duplicate page markers",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "every page has exactly one qualified image reference",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "qualified image references are globally unique",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no colliding bare per-batch image references remain",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "image reference page prefixes cover every original page",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "ocr_images metadata ids match rewritten references",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "ocr_images retain original per-batch ids",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "OCR payload keeps default model and image flag",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "scenario": "happy_128_pages_url",
+      "passed": true,
+      "hermetic_import": true,
+      "error": null,
+      "checks": [
+        {
+          "name": "loader.load() returned documents",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "upload batch count/sizes match 30-page plan",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "uploaded batch filenames are page-range splits",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "one OCR request per batch",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "OCR batch first markers follow original page order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "remote batch files deleted after processing",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "document count equals original page count",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "metadata page indices are global 0..N-1 in order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "page labels are global 1..N in order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "total_pages metadata is the original PDF page count",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "all merged docs carry batch-merge marker",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "page markers appear exactly once and in original order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no duplicate page markers",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "every page has exactly one qualified image reference",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "qualified image references are globally unique",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no colliding bare per-batch image references remain",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "image reference page prefixes cover every original page",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "ocr_images metadata ids match rewritten references",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "ocr_images retain original per-batch ids",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "OCR payload keeps default model and image flag",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "scenario": "happy_31_pages_base64",
+      "passed": true,
+      "hermetic_import": true,
+      "error": null,
+      "checks": [
+        {
+          "name": "loader.load() returned documents",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no /files uploads in base64 mode",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no remote deletes in base64 mode",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "one OCR request per batch via data URL",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "data-URL batch PDF page sizes match plan",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "all OCR payloads use data document URL",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "document count equals original page count",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "metadata page indices are global 0..N-1 in order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "page labels are global 1..N in order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "total_pages metadata is the original PDF page count",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "all merged docs carry batch-merge marker",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "page markers appear exactly once and in original order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no duplicate page markers",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "every page has exactly one qualified image reference",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "qualified image references are globally unique",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no colliding bare per-batch image references remain",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "image reference page prefixes cover every original page",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "ocr_images metadata ids match rewritten references",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "ocr_images retain original per-batch ids",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "OCR payload keeps default model and image flag",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "scenario": "small_10_pages_single_request_legacy",
+      "passed": true,
+      "hermetic_import": true,
+      "error": null,
+      "checks": [
+        {
+          "name": "exactly one upload of the original filename/pages",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "exactly one OCR request",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "legacy path produces 10 documents",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "legacy metadata uses response-local indices and total=10",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "legacy path does not qualify image references",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "legacy docs lack batch-merge marker",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "single remote delete",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "scenario": "failure_rollback_61p_batch_from_p061",
+      "passed": true,
+      "hermetic_import": true,
+      "error": "HTTPError: 400 Client Error: None for url: None",
+      "checks": [
+        {
+          "name": "loader raises when a batch fails",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "error is the upstream HTTP 400 (non-retryable)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "publish boundary received no documents (no half knowledge)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "uploads cover batches through the failing batch",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "OCR was attempted for successful and failing batches only, in order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "failing 400 batch was not retried (non-retryable)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "remote uploads cleaned up despite failure",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no document list escaped the failed run",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "scenario": "failure_rollback_31p_batch_from_p031",
+      "passed": true,
+      "hermetic_import": true,
+      "error": "HTTPError: 400 Client Error: None for url: None",
+      "checks": [
+        {
+          "name": "loader raises when a batch fails",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "error is the upstream HTTP 400 (non-retryable)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "publish boundary received no documents (no half knowledge)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "uploads cover batches through the failing batch",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "OCR was attempted for successful and failing batches only, in order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "failing 400 batch was not retried (non-retryable)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "remote uploads cleaned up despite failure",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no document list escaped the failed run",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "scenario": "retry_no_duplicates_61p_flaky_p031",
+      "passed": true,
+      "hermetic_import": true,
+      "error": null,
+      "checks": [
+        {
+          "name": "loader returned documents after retry",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "flaky batch OCR was attempted twice (500 then 200)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "first attempt 500, retry 200",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "upload happened once per batch (retry is at OCR request level)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "total OCR HTTP attempts = 4 (3 batches + 1 retry)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "markers remain exactly 1..N once each after retry",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "image refs still unique after retry",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "scenario": "remerge_idempotent_61p_start30",
+      "passed": true,
+      "hermetic_import": true,
+      "error": null,
+      "checks": [
+        {
+          "name": "merge maps batch pages to global indices",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "re-merging same batch overwrites rather than appends",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "built documents are the disjoint global page range with no duplicates",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "scenario": "remerge_idempotent_31p_start30",
+      "passed": true,
+      "hermetic_import": true,
+      "error": null,
+      "checks": [
+        {
+          "name": "merge maps batch pages to global indices",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "re-merging same batch overwrites rather than appends",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "built documents are the disjoint global page range with no duplicates",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    }
+  ]
+}

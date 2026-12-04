@@ -1,0 +1,95 @@
+==============================================================================
+DOCUMENT marker_31_pages.pdf (31 pages, batch limit 30)
+==============================================================================
+
+Uploaded batch PDFs (one /files request per batch):
+  batch 1: marker_31_pages_pages_0001-0030.pdf  pages=30  markers=1..30  bytes=51480
+  batch 2: marker_31_pages_pages_0031-0031.pdf  pages=1  markers=31..31  bytes=2174
+
+OCR requests (POST /ocr) in submission order:
+  call 1: transport=url first_original_page=PAGE-001 http=200
+  call 2: transport=url first_original_page=PAGE-031 http=200
+
+Remote deletes: 2 (['file-001', 'file-002'])
+
+Merged Documents: 31
+Marker sequence in merged order: [1, 2, 3, 4, 5, 6, 7, 8] ... [24, 25, 26, 27, 28, 29, 30, 31]
+  strictly 1..31 once each: True
+Qualified image references: 31 total, 31 unique
+  first ref: page-0001-img-0.jpeg
+  last  ref: page-0031-img-0.jpeg
+  bare colliding refs remaining: 0
+
+Sample merged last page (metadata page=30, page_label=31, total_pages=31):
+  | # Marker page 31 of 31
+  | 
+  | MISTRAL_PAGE_MARKER PAGE-031 (global page 31/31, batch-local index 0)
+  | 
+  | ![figure](page-0031-img-0.jpeg)
+
+==============================================================================
+DOCUMENT marker_61_pages.pdf (61 pages, batch limit 30)
+==============================================================================
+
+Uploaded batch PDFs (one /files request per batch):
+  batch 1: marker_61_pages_pages_0001-0030.pdf  pages=30  markers=1..30  bytes=51485
+  batch 2: marker_61_pages_pages_0031-0060.pdf  pages=30  markers=31..60  bytes=51551
+  batch 3: marker_61_pages_pages_0061-0061.pdf  pages=1  markers=61..61  bytes=2174
+
+OCR requests (POST /ocr) in submission order:
+  call 1: transport=url first_original_page=PAGE-001 http=200
+  call 2: transport=url first_original_page=PAGE-031 http=200
+  call 3: transport=url first_original_page=PAGE-061 http=200
+
+Remote deletes: 3 (['file-001', 'file-002', 'file-003'])
+
+Merged Documents: 61
+Marker sequence in merged order: [1, 2, 3, 4, 5, 6, 7, 8] ... [54, 55, 56, 57, 58, 59, 60, 61]
+  strictly 1..61 once each: True
+Qualified image references: 61 total, 61 unique
+  first ref: page-0001-img-0.jpeg
+  last  ref: page-0061-img-0.jpeg
+  bare colliding refs remaining: 0
+
+Sample merged last page (metadata page=60, page_label=61, total_pages=61):
+  | # Marker page 61 of 61
+  | 
+  | MISTRAL_PAGE_MARKER PAGE-061 (global page 61/61, batch-local index 0)
+  | 
+  | ![figure](page-0061-img-0.jpeg)
+
+==============================================================================
+DOCUMENT marker_128_pages.pdf (128 pages, batch limit 30)
+==============================================================================
+
+Uploaded batch PDFs (one /files request per batch):
+  batch 1: marker_128_pages_pages_0001-0030.pdf  pages=30  markers=1..30  bytes=51547
+  batch 2: marker_128_pages_pages_0031-0060.pdf  pages=30  markers=31..60  bytes=51646
+  batch 3: marker_128_pages_pages_0061-0090.pdf  pages=30  markers=61..90  bytes=51634
+  batch 4: marker_128_pages_pages_0091-0120.pdf  pages=30  markers=91..120  bytes=51616
+  batch 5: marker_128_pages_pages_0121-0128.pdf  pages=8  markers=121..128  bytes=14014
+
+OCR requests (POST /ocr) in submission order:
+  call 1: transport=url first_original_page=PAGE-001 http=200
+  call 2: transport=url first_original_page=PAGE-031 http=200
+  call 3: transport=url first_original_page=PAGE-061 http=200
+  call 4: transport=url first_original_page=PAGE-091 http=200
+  call 5: transport=url first_original_page=PAGE-121 http=200
+
+Remote deletes: 5 (['file-001', 'file-002', 'file-003', 'file-004', 'file-005'])
+
+Merged Documents: 128
+Marker sequence in merged order: [1, 2, 3, 4, 5, 6, 7, 8] ... [121, 122, 123, 124, 125, 126, 127, 128]
+  strictly 1..128 once each: True
+Qualified image references: 128 total, 128 unique
+  first ref: page-0001-img-0.jpeg
+  last  ref: page-0128-img-7.jpeg
+  bare colliding refs remaining: 0
+
+Sample merged last page (metadata page=127, page_label=128, total_pages=128):
+  | # Marker page 128 of 128
+  | 
+  | MISTRAL_PAGE_MARKER PAGE-128 (global page 128/128, batch-local index 7)
+  | 
+  | ![figure](page-0128-img-7.jpeg)
+

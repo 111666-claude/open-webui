@@ -1,0 +1,377 @@
+{
+  "id": "ocr-recorded-61p-from-p031",
+  "object": "ocr",
+  "model": "mistral-ocr-latest",
+  "pages": [
+    {
+      "index": 0,
+      "markdown": "# Marker page 31 of 61\n\nMISTRAL_PAGE_MARKER PAGE-031 (global page 31/61, batch-local index 0)\n\n![figure](img-0.jpeg)\n",
+      "images": [
+        {
+          "id": "img-0.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "markdown": "# Marker page 32 of 61\n\nMISTRAL_PAGE_MARKER PAGE-032 (global page 32/61, batch-local index 1)\n\n![figure](img-1.jpeg)\n",
+      "images": [
+        {
+          "id": "img-1.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "markdown": "# Marker page 33 of 61\n\nMISTRAL_PAGE_MARKER PAGE-033 (global page 33/61, batch-local index 2)\n\n![figure](img-2.jpeg)\n",
+      "images": [
+        {
+          "id": "img-2.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "markdown": "# Marker page 34 of 61\n\nMISTRAL_PAGE_MARKER PAGE-034 (global page 34/61, batch-local index 3)\n\n![figure](img-3.jpeg)\n",
+      "images": [
+        {
+          "id": "img-3.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "markdown": "# Marker page 35 of 61\n\nMISTRAL_PAGE_MARKER PAGE-035 (global page 35/61, batch-local index 4)\n\n![figure](img-4.jpeg)\n",
+      "images": [
+        {
+          "id": "img-4.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "markdown": "# Marker page 36 of 61\n\nMISTRAL_PAGE_MARKER PAGE-036 (global page 36/61, batch-local index 5)\n\n![figure](img-5.jpeg)\n",
+      "images": [
+        {
+          "id": "img-5.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "markdown": "# Marker page 37 of 61\n\nMISTRAL_PAGE_MARKER PAGE-037 (global page 37/61, batch-local index 6)\n\n![figure](img-6.jpeg)\n",
+      "images": [
+        {
+          "id": "img-6.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "markdown": "# Marker page 38 of 61\n\nMISTRAL_PAGE_MARKER PAGE-038 (global page 38/61, batch-local index 7)\n\n![figure](img-7.jpeg)\n",
+      "images": [
+        {
+          "id": "img-7.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "markdown": "# Marker page 39 of 61\n\nMISTRAL_PAGE_MARKER PAGE-039 (global page 39/61, batch-local index 8)\n\n![figure](img-8.jpeg)\n",
+      "images": [
+        {
+          "id": "img-8.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "markdown": "# Marker page 40 of 61\n\nMISTRAL_PAGE_MARKER PAGE-040 (global page 40/61, batch-local index 9)\n\n![figure](img-9.jpeg)\n",
+      "images": [
+        {
+          "id": "img-9.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "markdown": "# Marker page 41 of 61\n\nMISTRAL_PAGE_MARKER PAGE-041 (global page 41/61, batch-local index 10)\n\n![figure](img-10.jpeg)\n",
+      "images": [
+        {
+          "id": "img-10.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "markdown": "# Marker page 42 of 61\n\nMISTRAL_PAGE_MARKER PAGE-042 (global page 42/61, batch-local index 11)\n\n![figure](img-11.jpeg)\n",
+      "images": [
+        {
+          "id": "img-11.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "markdown": "# Marker page 43 of 61\n\nMISTRAL_PAGE_MARKER PAGE-043 (global page 43/61, batch-local index 12)\n\n![figure](img-12.jpeg)\n",
+      "images": [
+        {
+          "id": "img-12.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "markdown": "# Marker page 44 of 61\n\nMISTRAL_PAGE_MARKER PAGE-044 (global page 44/61, batch-local index 13)\n\n![figure](img-13.jpeg)\n",
+      "images": [
+        {
+          "id": "img-13.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "markdown": "# Marker page 45 of 61\n\nMISTRAL_PAGE_MARKER PAGE-045 (global page 45/61, batch-local index 14)\n\n![figure](img-14.jpeg)\n",
+      "images": [
+        {
+          "id": "img-14.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "markdown": "# Marker page 46 of 61\n\nMISTRAL_PAGE_MARKER PAGE-046 (global page 46/61, batch-local index 15)\n\n![figure](img-15.jpeg)\n",
+      "images": [
+        {
+          "id": "img-15.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "markdown": "# Marker page 47 of 61\n\nMISTRAL_PAGE_MARKER PAGE-047 (global page 47/61, batch-local index 16)\n\n![figure](img-16.jpeg)\n",
+      "images": [
+        {
+          "id": "img-16.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "markdown": "# Marker page 48 of 61\n\nMISTRAL_PAGE_MARKER PAGE-048 (global page 48/61, batch-local index 17)\n\n![figure](img-17.jpeg)\n",
+      "images": [
+        {
+          "id": "img-17.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "markdown": "# Marker page 49 of 61\n\nMISTRAL_PAGE_MARKER PAGE-049 (global page 49/61, batch-local index 18)\n\n![figure](img-18.jpeg)\n",
+      "images": [
+        {
+          "id": "img-18.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "markdown": "# Marker page 50 of 61\n\nMISTRAL_PAGE_MARKER PAGE-050 (global page 50/61, batch-local index 19)\n\n![figure](img-19.jpeg)\n",
+      "images": [
+        {
+          "id": "img-19.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "markdown": "# Marker page 51 of 61\n\nMISTRAL_PAGE_MARKER PAGE-051 (global page 51/61, batch-local index 20)\n\n![figure](img-20.jpeg)\n",
+      "images": [
+        {
+          "id": "img-20.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "markdown": "# Marker page 52 of 61\n\nMISTRAL_PAGE_MARKER PAGE-052 (global page 52/61, batch-local index 21)\n\n![figure](img-21.jpeg)\n",
+      "images": [
+        {
+          "id": "img-21.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "markdown": "# Marker page 53 of 61\n\nMISTRAL_PAGE_MARKER PAGE-053 (global page 53/61, batch-local index 22)\n\n![figure](img-22.jpeg)\n",
+      "images": [
+        {
+          "id": "img-22.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "markdown": "# Marker page 54 of 61\n\nMISTRAL_PAGE_MARKER PAGE-054 (global page 54/61, batch-local index 23)\n\n![figure](img-23.jpeg)\n",
+      "images": [
+        {
+          "id": "img-23.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "markdown": "# Marker page 55 of 61\n\nMISTRAL_PAGE_MARKER PAGE-055 (global page 55/61, batch-local index 24)\n\n![figure](img-24.jpeg)\n",
+      "images": [
+        {
+          "id": "img-24.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "markdown": "# Marker page 56 of 61\n\nMISTRAL_PAGE_MARKER PAGE-056 (global page 56/61, batch-local index 25)\n\n![figure](img-25.jpeg)\n",
+      "images": [
+        {
+          "id": "img-25.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "markdown": "# Marker page 57 of 61\n\nMISTRAL_PAGE_MARKER PAGE-057 (global page 57/61, batch-local index 26)\n\n![figure](img-26.jpeg)\n",
+      "images": [
+        {
+          "id": "img-26.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "markdown": "# Marker page 58 of 61\n\nMISTRAL_PAGE_MARKER PAGE-058 (global page 58/61, batch-local index 27)\n\n![figure](img-27.jpeg)\n",
+      "images": [
+        {
+          "id": "img-27.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "markdown": "# Marker page 59 of 61\n\nMISTRAL_PAGE_MARKER PAGE-059 (global page 59/61, batch-local index 28)\n\n![figure](img-28.jpeg)\n",
+      "images": [
+        {
+          "id": "img-28.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "markdown": "# Marker page 60 of 61\n\nMISTRAL_PAGE_MARKER PAGE-060 (global page 60/61, batch-local index 29)\n\n![figure](img-29.jpeg)\n",
+      "images": [
+        {
+          "id": "img-29.jpeg",
+          "width": 431,
+          "height": 330,
+          "format": "jpeg"
+        }
+      ]
+    }
+  ],
+  "usage_info": {
+    "pages_processed": 30,
+    "doc_size_bytes": 0
+  },
+  "_recording": {
+    "document_total_pages": 61,
+    "batch_global_start_1based": 31,
+    "batch_global_end_1based": 60,
+    "batch_page_count": 30
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "batch_limit": 30,
+  "documents": {
+    "10": {
+      "pdf": "marker_10_pages.pdf",
+      "pdf_path": "backend/tests/fixtures/mistral_ocr/marker_10_pages.pdf",
+      "expected_batch_count": 1,
+      "expected_batch_sizes": [
+        10
+      ],
+      "batches": [
+        {
+          "start_0based": 0,
+          "end_0based": 10,
+          "first_page_1based": 1,
+          "last_page_1based": 10,
+          "page_count": 10,
+          "recorded_response": "ocr_10_from_p001.json"
+        }
+      ]
+    },
+    "31": {
+      "pdf": "marker_31_pages.pdf",
+      "pdf_path": "backend/tests/fixtures/mistral_ocr/marker_31_pages.pdf",
+      "expected_batch_count": 2,
+      "expected_batch_sizes": [
+        30,
+        1
+      ],
+      "batches": [
+        {
+          "start_0based": 0,
+          "end_0based": 30,
+          "first_page_1based": 1,
+          "last_page_1based": 30,
+          "page_count": 30,
+          "recorded_response": "ocr_31_from_p001.json"
+        },
+        {
+          "start_0based": 30,
+          "end_0based": 31,
+          "first_page_1based": 31,
+          "last_page_1based": 31,
+          "page_count": 1,
+          "recorded_response": "ocr_31_from_p031.json"
+        }
+      ]
+    },
+    "61": {
+      "pdf": "marker_61_pages.pdf",
+      "pdf_path": "backend/tests/fixtures/mistral_ocr/marker_61_pages.pdf",
+      "expected_batch_count": 3,
+      "expected_batch_sizes": [
+        30,
+        30,
+        1
+      ],
+      "batches": [
+        {
+          "start_0based": 0,
+          "end_0based": 30,
+          "first_page_1based": 1,
+          "last_page_1based": 30,
+          "page_count": 30,
+          "recorded_response": "ocr_61_from_p001.json"
+        },
+        {
+          "start_0based": 30,
+          "end_0based": 60,
+          "first_page_1based": 31,
+          "last_page_1based": 60,
+          "page_count": 30,
+          "recorded_response": "ocr_61_from_p031.json"
+        },
+        {
+          "start_0based": 60,
+          "end_0based": 61,
+          "first_page_1based": 61,
+          "last_page_1based": 61,
+          "page_count": 1,
+          "recorded_response": "ocr_61_from_p061.json"
+        }
+      ]
+    },
+    "128": {
+      "pdf": "marker_128_pages.pdf",
+      "pdf_path": "backend/tests/fixtures/mistral_ocr/marker_128_pages.pdf",
+      "expected_batch_count": 5,
+      "expected_batch_sizes": [
+        30,
+        30,
+        30,
+        30,
+        8
+      ],
+      "batches": [
+        {
+          "start_0based": 0,
+          "end_0based": 30,
+          "first_page_1based": 1,
+          "last_page_1based": 30,
+          "page_count": 30,
+          "recorded_response": "ocr_128_from_p001.json"
+        },
+        {
+          "start_0based": 30,
+          "end_0based": 60,
+          "first_page_1based": 31,
+          "last_page_1based": 60,
+          "page_count": 30,
+          "recorded_response": "ocr_128_from_p031.json"
+        },
+        {
+          "start_0based": 60,
+          "end_0based": 90,
+          "first_page_1based": 61,
+          "last_page_1based": 90,
+          "page_count": 30,
+          "recorded_response": "ocr_128_from_p061.json"
+        },
+        {
+          "start_0based": 90,
+          "end_0based": 120,
+          "first_page_1based": 91,
+          "last_page_1based": 120,
+          "page_count": 30,
+          "recorded_response": "ocr_128_from_p091.json"
+        },
+        {
+          "start_0based": 120,
+          "end_0based": 128,
+          "first_page_1based": 121,
+          "last_page_1based": 128,
+          "page_count": 8,
+          "recorded_response": "ocr_128_from_p121.json"
+        }
+      ]
+    }
+  }
+}
