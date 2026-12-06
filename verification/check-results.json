@@ -1,0 +1,58 @@
+{
+  "all_passed": true,
+  "pytest_exit_code": 0,
+  "test_count": 9,
+  "passed_count": 9,
+  "failed_count": 0,
+  "scenario": "responses_api_encrypted_reasoning_two_tool_rounds",
+  "coverage": [
+    "request #1: user question only",
+    "request #2 (tool continuation round 1): rs-paris-1 + call-paris-1 + output",
+    "request #3 (tool continuation round 2): rs-paris-1/call-paris-1 + rs-lyon-2/call-lyon-2 in order",
+    "persisted chat output contains all reasoning ids with encrypted_content and tool pairs",
+    "next user turn rebuilds input from persisted chain with all three reasoning items",
+    "Chat Completions api_type strips reasoning_items; Responses api_type replays them",
+    "invalid/missing-id/missing-encrypted/duplicate reasoning items are filtered",
+    "model switch strips the previous model bound encrypted reasoning",
+    "orphaned/deleted tool branch drops its reasoning items"
+  ],
+  "results": [
+    {
+      "node": "open_webui/tests/responses_reasoning_replay/test_reasoning_replay.py::test_selector_accepts_only_wellformed_encrypted_reasoning",
+      "status": "passed"
+    },
+    {
+      "node": "open_webui/tests/responses_reasoning_replay/test_reasoning_replay.py::test_converter_preserves_order_and_tool_association",
+      "status": "passed"
+    },
+    {
+      "node": "open_webui/tests/responses_reasoning_replay/test_reasoning_replay.py::test_converter_groups_all_reasoning_before_calls_in_one_message",
+      "status": "passed"
+    },
+    {
+      "node": "open_webui/tests/responses_reasoning_replay/test_reasoning_replay.py::test_converter_stored_output_branch_filters_invalid_reasoning",
+      "status": "passed"
+    },
+    {
+      "node": "open_webui/tests/responses_reasoning_replay/test_reasoning_replay.py::test_only_responses_api_sends_reasoning_items",
+      "status": "passed"
+    },
+    {
+      "node": "open_webui/tests/responses_reasoning_replay/test_reasoning_replay.py::test_recorded_two_tool_rounds_input_and_persistence",
+      "status": "passed"
+    },
+    {
+      "node": "open_webui/tests/responses_reasoning_replay/test_reasoning_replay.py::test_model_switch_strips_previous_model_encrypted_reasoning",
+      "status": "passed"
+    },
+    {
+      "node": "open_webui/tests/responses_reasoning_replay/test_reasoning_replay.py::test_deleted_or_orphan_tool_branch_drops_its_reasoning",
+      "status": "passed"
+    },
+    {
+      "node": "open_webui/tests/responses_reasoning_replay/test_reasoning_replay.py::test_polluted_persisted_chain_filters_invalid_reasoning_on_next_turn",
+      "status": "passed"
+    }
+  ],
+  "pytest_tail": "polluted_persisted_chain_filters_invalid_reasoning_on_next_turn PASSED [100%]\n\n=============================== warnings summary ===============================\n../../../.local/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings\n  /home/codex/.local/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead\n    if asyncio.iscoroutinefunction(func):\n\n../../../.local/lib/python3.14/site-packages/typer/__init__.py:24\n  /home/codex/.local/lib/python3.14/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.\n    from click.utils import get_binary_stream as get_binary_stream\n\n../../../.local/lib/python3.14/site-packages/typer/__init__.py:25\n  /home/codex/.local/lib/python3.14/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.\n    from click.utils import get_text_stream as get_text_stream\n\nopen_webui/internal/db.py:474\n  /home/codex/feedback/uid10/backend/open_webui/internal/db.py:474: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)\n    Base = declarative_base(metadata=metadata_obj)\n\n../../../.local/lib/python3.14/site-packages/chromadb/telemetry/opentelemetry/__init__.py:128\n  /home/codex/.local/lib/python3.14/site-packages/chromadb/telemetry/opentelemetry/__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead\n    if asyncio.iscoroutinefunction(f):\n\nopen_webui/retrieval/utils.py:1828\n  /home/codex/feedback/uid10/backend/open_webui/retrieval/utils.py:1828: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/\n    class RerankCompressor(BaseDocumentCompressor):\n\nopen_webui/routers/ollama.py:1075\n  /home/codex/feedback/uid10/backend/open_webui/routers/ollama.py:1075: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/\n    @validator('content', pre=True)\n\nopen_webui/tests/responses_reasoning_replay/test_reasoning_replay.py::test_recorded_two_tool_rounds_input_and_persistence\n  /home/codex/.local/lib/python3.14/site-packages/aiohttp/connector.py:1002: DeprecationWarning: enable_cleanup_closed ignored because https://github.com/python/cpython/pull/118960 is fixed in Python version sys.version_info(major=3, minor=14, micro=4, releaselevel='final', serial=0)\n    super().__init__(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 9 passed, 24 warnings in 2.75s ========================\n\n/home/codex/.local/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+}

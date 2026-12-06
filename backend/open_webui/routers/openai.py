@@ -1219,6 +1219,55 @@ RESPONSES_ALLOWED_FIELDS: dict[str, set[str]] = {
     'reasoning': {'type', 'id', 'summary', 'encrypted_content', 'content'},
 }
 
+# Encrypted reasoning only survives a stateless replay when the provider item
+# id and its encrypted state are both present. Items without either cannot be
+# replayed under the Responses protocol and would make the provider reject the
+# whole request, so they are filtered at this boundary instead of being sent.
+
+
+def _normalize_reasoning_input_item(item: dict) -> dict | None:
+    """Project one stored reasoning item onto a replayable Responses input item.
+
+    Returns ``None`` when the item is not replayable encrypted reasoning:
+    non-dict entries, a different item type, or a reasoning item missing a
+    non-empty ``id`` / ``encrypted_content``. Only protocol fields survive —
+    in particular ``status`` and UI bookkeeping are dropped (Azure rejects
+    ``status`` on reasoning input items).
+    """
+    if not isinstance(item, dict) or item.get('type') != 'reasoning':
+        return None
+
+    item_id = item.get('id')
+    encrypted_content = item.get('encrypted_content')
+    if not isinstance(item_id, str) or not item_id.strip():
+        return None
+    if not isinstance(encrypted_content, str) or not encrypted_content.strip():
+        return None
+
+    return {k: v for k, v in item.items() if k in RESPONSES_ALLOWED_FIELDS['reasoning']}
+
+
+def _append_replayable_reasoning(input_items: list[dict], items, seen_items: set[tuple[str, str]]) -> None:
+    """Append replayable reasoning items in their original conversation order.
+
+    ``seen_items`` suppresses the exact same provider item being placed twice
+    in one outgoing request (the same ``id`` and encrypted state reaching the
+    converter through two assembled lists). Identity includes the encrypted
+    state so two different reasoning rounds that happen to share a provider
+    item id (some local servers reuse ids across responses) are both kept.
+    The first occurrence (the earlier position in the conversation) is kept,
+    so order and the association with the following tool call are intact.
+    """
+    for item in items or []:
+        normalized = _normalize_reasoning_input_item(item)
+        if normalized is None:
+            continue
+        identity = (normalized['id'], normalized['encrypted_content'])
+        if identity in seen_items:
+            continue
+        seen_items.add(identity)
+        input_items.append(normalized)
+
 
 def _normalize_stored_item(item: dict) -> dict:
     """Keep replayable fields for known output item types.
@@ -1246,6 +1295,8 @@ def convert_to_responses_payload(payload: dict) -> dict:
     messages = payload.pop('messages', [])
 
     input_items = []
+    # Exact reasoning items already placed in this request, for duplicate suppression.
+    seen_reasoning_items: set[tuple[str, str]] = set()
 
     for msg in messages:
         role = msg.get('role', 'user')
@@ -1254,7 +1305,13 @@ def convert_to_responses_payload(payload: dict) -> dict:
         # Check for stored output items (from previous Responses API turn)
         stored_output = msg.get('output')
         if stored_output and isinstance(stored_output, list):
-            input_items.extend(_normalize_stored_item(item) for item in merge_tool_call_batches(stored_output))
+            for item in merge_tool_call_batches(stored_output):
+                if isinstance(item, dict) and item.get('type') == 'reasoning':
+                    # Encrypted reasoning is replayed whole and validated; the
+                    # generic field filter below would admit incomplete items.
+                    _append_replayable_reasoning(input_items, [item], seen_reasoning_items)
+                else:
+                    input_items.append(_normalize_stored_item(item))
             continue
 
         # Newer OpenAI models never prompt-cache top-level instructions.
@@ -1262,8 +1319,10 @@ def convert_to_responses_payload(payload: dict) -> dict:
             role = 'developer'
 
         # Reasoning items go back in front of the message or tool calls they led to.
+        # Only well-formed encrypted reasoning belonging to this replayed chain is
+        # sent; model switches, deleted branches and malformed items are filtered.
         if role == 'assistant':
-            input_items.extend(_normalize_stored_item(item) for item in msg.get('reasoning_items') or [])
+            _append_replayable_reasoning(input_items, msg.get('reasoning_items'), seen_reasoning_items)
 
         # Handle assistant messages with tool_calls (from convert_output_to_messages)
         if role == 'assistant' and msg.get('tool_calls'):
