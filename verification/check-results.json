@@ -1,0 +1,222 @@
+{
+  "task": "scoped program approval within one turn",
+  "all_passed": true,
+  "kernel": "backend/open_webui/utils/program_approval.py",
+  "recorded_program": "verification/approval_program/recorded_program.json",
+  "scenario_count": 6,
+  "passed_scenarios": 6,
+  "check_count": 25,
+  "passed_checks": 25,
+  "results": [
+    {
+      "scenario": "main",
+      "passed": true,
+      "summary": "executed=2 duplicates_suppressed=2 denied=1",
+      "error": null,
+      "checks": [
+        {
+          "name": "recorded_sequence_uses_exactly_two_tools",
+          "ok": true,
+          "detail": "tools=['append_audit', 'read_record']"
+        },
+        {
+          "name": "approved_read_action_executed_exactly_once",
+          "ok": true,
+          "detail": "ledger_rows=1 exec_events=1"
+        },
+        {
+          "name": "approved_append_action_executed_exactly_once",
+          "ok": true,
+          "detail": "ledger_rows=1 business_lines=1"
+        },
+        {
+          "name": "out_of_range_traversal_was_reasked_and_rejected",
+          "ok": true,
+          "detail": "challenges=[('call-003', 'parameter_out_of_range')] escape_ledger=0 escape_file_exists=False"
+        },
+        {
+          "name": "redelivered_read_action_suppressed_not_reexecuted",
+          "ok": true,
+          "detail": "duplicate_events=[('call-001', 'call-001'), ('call-004', 'call-001')] read_ledger_rows=1"
+        },
+        {
+          "name": "trace_and_tool_ledger_correlate_one_to_one",
+          "ok": true,
+          "detail": "exec_events=2 ok_ledger_rows=2"
+        },
+        {
+          "name": "run_report_honestly_reports_denials_instead_of_fake_success",
+          "ok": true,
+          "detail": "report_status=completed_with_denials counts={'executed': 2, 'duplicate_suppressed': 2, 'denied': 1, 'failed': 0, 'not_run': 0}"
+        }
+      ],
+      "artifacts": {
+        "dir": "/home/codex/feedback/uid9/verification/approval_program/recordings/main",
+        "trace": "/home/codex/feedback/uid9/verification/approval_program/recordings/main/trace.jsonl",
+        "tool_ledger": "/home/codex/feedback/uid9/verification/approval_program/recordings/main/tool_invocations.jsonl",
+        "report": "/home/codex/feedback/uid9/verification/approval_program/recordings/main/report.json",
+        "program": "/home/codex/feedback/uid9/verification/approval_program/recorded_program.json"
+      }
+    },
+    {
+      "scenario": "reask_approve",
+      "passed": true,
+      "summary": "executed=1 duplicate=1",
+      "error": null,
+      "checks": [
+        {
+          "name": "over_length_argument_triggers_reask_with_range_reason",
+          "ok": true,
+          "detail": "[\"argument 'entry' exceeds max length 120 (got 160)\"]"
+        },
+        {
+          "name": "human_approves_exact_call_and_supplemental_grant_is_used",
+          "ok": true,
+          "detail": "answer=True"
+        },
+        {
+          "name": "supplementally_approved_action_runs_exactly_once",
+          "ok": true,
+          "detail": "ledger=1 exec=1 business=1"
+        },
+        {
+          "name": "redelivery_after_supplemental_approval_is_duplicate",
+          "ok": true,
+          "detail": "dup_events=1 counts={'executed': 1, 'duplicate_suppressed': 1, 'denied': 0, 'failed': 0, 'not_run': 0}"
+        }
+      ],
+      "artifacts": {
+        "dir": "/home/codex/feedback/uid9/verification/approval_program/recordings/reask_approve",
+        "trace": "/home/codex/feedback/uid9/verification/approval_program/recordings/reask_approve/trace.jsonl",
+        "tool_ledger": "/home/codex/feedback/uid9/verification/approval_program/recordings/reask_approve/tool_invocations.jsonl",
+        "report": "/home/codex/feedback/uid9/verification/approval_program/recordings/reask_approve/report.json"
+      }
+    },
+    {
+      "scenario": "cancel",
+      "passed": true,
+      "summary": "status=aborted counts={'executed': 1, 'duplicate_suppressed': 0, 'denied': 1, 'failed': 0, 'not_run': 1}",
+      "error": null,
+      "checks": [
+        {
+          "name": "cancel_event_recorded_and_grant_state_cancelled",
+          "ok": true,
+          "detail": "grant_state=cancelled"
+        },
+        {
+          "name": "next_call_sees_grant_cancelled_and_run_aborts",
+          "ok": true,
+          "detail": "report_status=aborted abort=grant_cancelled"
+        },
+        {
+          "name": "only_the_action_before_cancel_executed",
+          "ok": true,
+          "detail": "k1=1 k2=0 k3=0"
+        },
+        {
+          "name": "remaining_steps_marked_not_run",
+          "ok": true,
+          "detail": "{'k1': 'executed', 'k2': 'denied', 'k3': 'not_run'}"
+        }
+      ],
+      "artifacts": {
+        "dir": "/home/codex/feedback/uid9/verification/approval_program/recordings/cancel",
+        "trace": "/home/codex/feedback/uid9/verification/approval_program/recordings/cancel/trace.jsonl",
+        "tool_ledger": "/home/codex/feedback/uid9/verification/approval_program/recordings/cancel/tool_invocations.jsonl",
+        "report": "/home/codex/feedback/uid9/verification/approval_program/recordings/cancel/report.json"
+      }
+    },
+    {
+      "scenario": "timeout",
+      "passed": true,
+      "summary": "status=aborted counts={'executed': 1, 'duplicate_suppressed': 0, 'denied': 1, 'failed': 0, 'not_run': 0}",
+      "error": null,
+      "checks": [
+        {
+          "name": "expiry_transitions_grant_to_expired",
+          "ok": true,
+          "detail": "grant_state=expired"
+        },
+        {
+          "name": "call_after_ttl_is_denied_and_run_aborts",
+          "ok": true,
+          "detail": "status=aborted"
+        },
+        {
+          "name": "no_action_executes_after_timeout",
+          "ok": true,
+          "detail": "t1=1 t2=0"
+        }
+      ],
+      "artifacts": {
+        "dir": "/home/codex/feedback/uid9/verification/approval_program/recordings/timeout",
+        "trace": "/home/codex/feedback/uid9/verification/approval_program/recordings/timeout/trace.jsonl",
+        "tool_ledger": "/home/codex/feedback/uid9/verification/approval_program/recordings/timeout/tool_invocations.jsonl",
+        "report": "/home/codex/feedback/uid9/verification/approval_program/recordings/timeout/report.json"
+      }
+    },
+    {
+      "scenario": "turn_scope",
+      "passed": true,
+      "summary": "turn1 executed=2; later-chat executed=0 denied=2",
+      "error": null,
+      "checks": [
+        {
+          "name": "first_chat_turn_executes_both_approved_actions",
+          "ok": true,
+          "detail": "report_a=completed ledger_turn1=2"
+        },
+        {
+          "name": "later_chat_has_no_grant_and_does_not_reuse_the_old_one",
+          "ok": true,
+          "detail": "session_b_grant=None grant_a=grant_ebd324576501"
+        },
+        {
+          "name": "later_chat_calls_go_through_approval_gate_and_are_denied",
+          "ok": true,
+          "detail": "report_b=completed_with_denials counts={'executed': 0, 'duplicate_suppressed': 0, 'denied': 2, 'failed': 0, 'not_run': 0}"
+        },
+        {
+          "name": "no_tool_execution_is_attributed_to_the_later_chat",
+          "ok": true,
+          "detail": "ledger_turn9=0 total_ledger=2"
+        }
+      ],
+      "artifacts": {
+        "dir": "/home/codex/feedback/uid9/verification/approval_program/recordings/turn_scope",
+        "trace_a": "/home/codex/feedback/uid9/verification/approval_program/recordings/turn_scope/trace_turn_a.jsonl",
+        "trace_b": "/home/codex/feedback/uid9/verification/approval_program/recordings/turn_scope/trace_turn_b.jsonl",
+        "tool_ledger": "/home/codex/feedback/uid9/verification/approval_program/recordings/turn_scope/tool_invocations.jsonl"
+      }
+    },
+    {
+      "scenario": "concurrency",
+      "passed": true,
+      "summary": "executed=1 duplicate_suppressed=15 threads=16",
+      "error": null,
+      "checks": [
+        {
+          "name": "all_16_threads_returned_without_error",
+          "ok": true,
+          "detail": "outcomes=16 errors=[]"
+        },
+        {
+          "name": "exactly_one_thread_executes_the_approved_action",
+          "ok": true,
+          "detail": "executed_outcomes=1 ledger_rows=1 grant_executed=1"
+        },
+        {
+          "name": "remaining_concurrent_deliveries_are_deduplicated",
+          "ok": true,
+          "detail": "duplicate_outcomes=15"
+        }
+      ],
+      "artifacts": {
+        "dir": "/home/codex/feedback/uid9/verification/approval_program/recordings/concurrency",
+        "trace": "/home/codex/feedback/uid9/verification/approval_program/recordings/concurrency/trace_concurrency.jsonl",
+        "tool_ledger": "/home/codex/feedback/uid9/verification/approval_program/recordings/concurrency/tool_invocations.jsonl",
+        "outcomes": "/home/codex/feedback/uid9/verification/approval_program/recordings/concurrency/concurrency_outcomes.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"ledger_seq": 1, "ts": 1796586939.402301, "tool": "read_record", "call_id": "t1", "fingerprint": "bd0ad560dda60f4abe61f718e205ad24e744919534292373bea119ab4c3b61ea", "args": {"path": "notes/welcome.txt"}, "ok": true, "turn_id": null, "run_id": "run-timeout", "detail": {"bytes": 34, "content_sha256": "905d6b086e3b0f81", "preview": "WELCOME-MARKER approval-gate uid9\n"}}

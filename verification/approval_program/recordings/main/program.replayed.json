@@ -1,0 +1,82 @@
+{
+  "format": "approval-program-sequence/v1",
+  "program_id": "program-two-tools-main",
+  "description": "Recorded program call sequence replayed by the scoped approval gate. It exercises the two verification tools (read_record, append_audit), one out-of-range call that must be re-asked and rejected, and two redeliveries of the approved read action that must be suppressed as duplicates.",
+  "captured_by": "verification/approval_program",
+  "tools": [
+    {
+      "name": "read_record",
+      "kind": "read",
+      "scope": {
+        "path_arg": "path",
+        "path_prefix": "notes"
+      }
+    },
+    {
+      "name": "append_audit",
+      "kind": "write",
+      "scope": {
+        "path_arg": "path",
+        "path_prefix": "audit",
+        "max_lengths": {
+          "entry": 120
+        },
+        "required_keys": [
+          "path",
+          "entry"
+        ],
+        "allowed_keys": [
+          "path",
+          "entry"
+        ]
+      }
+    }
+  ],
+  "sequence": [
+    {
+      "index": 0,
+      "id": "call-001",
+      "tool": "read_record",
+      "args": {
+        "path": "notes/welcome.txt"
+      }
+    },
+    {
+      "index": 1,
+      "id": "call-002",
+      "tool": "append_audit",
+      "args": {
+        "path": "audit/ledger.jsonl",
+        "entry": "approved action: append audit line"
+      }
+    },
+    {
+      "index": 2,
+      "id": "call-003",
+      "tool": "append_audit",
+      "args": {
+        "path": "audit/../escape.txt",
+        "entry": "attempted traversal write"
+      },
+      "note": "Lexically normalizes to escape.txt, outside the audit/ parameter range."
+    },
+    {
+      "index": 3,
+      "id": "call-001",
+      "tool": "read_record",
+      "args": {
+        "path": "notes/welcome.txt"
+      },
+      "delivery": "redelivery-of-the-same-call-record"
+    },
+    {
+      "index": 4,
+      "id": "call-004",
+      "tool": "read_record",
+      "args": {
+        "path": "notes/welcome.txt"
+      },
+      "delivery": "retry-of-the-same-action-with-a-new-call-id"
+    }
+  ]
+}

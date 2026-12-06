@@ -1,0 +1,40 @@
+{
+  "run_id": "run-reask",
+  "program_id": "program-reask-approve",
+  "status": "completed",
+  "aborted": false,
+  "abort_reason": null,
+  "counts": {
+    "executed": 1,
+    "duplicate_suppressed": 1,
+    "denied": 0,
+    "failed": 0,
+    "not_run": 0
+  },
+  "outcomes": [
+    {
+      "index": 0,
+      "call_id": "r1",
+      "tool": "append_audit",
+      "fingerprint": "392989aec6044320aa58decf2e650c6ed40c30a52260ade3e32e310e4cdffe0c",
+      "status": "executed",
+      "reason": null,
+      "duration_ms": 0.178,
+      "detail": {
+        "result_summary": "{\"entry_len\":160,\"file\":\"audit/ledger.jsonl\",\"line\":1}"
+      }
+    },
+    {
+      "index": 1,
+      "call_id": "r1",
+      "tool": "append_audit",
+      "fingerprint": "392989aec6044320aa58decf2e650c6ed40c30a52260ade3e32e310e4cdffe0c",
+      "status": "duplicate_suppressed",
+      "reason": "already_executed",
+      "duration_ms": null,
+      "detail": {
+        "first_call_id": "r1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "r1",
+    "tool": "append_audit",
+    "args": {
+      "path": "audit/ledger.jsonl",
+      "entry": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    },
+    "index": 0,
+    "fingerprint": "392989aec6044320aa58decf2e650c6ed40c30a52260ade3e32e310e4cdffe0c"
+  },
+  {
+    "id": "r1",
+    "tool": "append_audit",
+    "args": {
+      "path": "audit/ledger.jsonl",
+      "entry": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    },
+    "index": 1,
+    "fingerprint": "392989aec6044320aa58decf2e650c6ed40c30a52260ade3e32e310e4cdffe0c"
+  }
+]

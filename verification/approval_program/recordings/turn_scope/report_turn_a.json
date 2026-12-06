@@ -1,0 +1,40 @@
+{
+  "run_id": "scope-a",
+  "program_id": "program-scope",
+  "status": "completed",
+  "aborted": false,
+  "abort_reason": null,
+  "counts": {
+    "executed": 2,
+    "duplicate_suppressed": 0,
+    "denied": 0,
+    "failed": 0,
+    "not_run": 0
+  },
+  "outcomes": [
+    {
+      "index": 0,
+      "call_id": "s1",
+      "tool": "read_record",
+      "fingerprint": "bd0ad560dda60f4abe61f718e205ad24e744919534292373bea119ab4c3b61ea",
+      "status": "executed",
+      "reason": null,
+      "duration_ms": 0.178,
+      "detail": {
+        "result_summary": "{\"content_sha256\":\"905d6b086e3b0f81\",\"path\":\"notes/welcome.txt\",\"text\":\"WELCOME-MARKER approval-gate uid9\\n\"}"
+      }
+    },
+    {
+      "index": 1,
+      "call_id": "s2",
+      "tool": "append_audit",
+      "fingerprint": "16d03cef138686060ddb573154e4266b6261136c3609032b2f946d6775fdfe0a",
+      "status": "executed",
+      "reason": null,
+      "duration_ms": 0.217,
+      "detail": {
+        "result_summary": "{\"entry_len\":22,\"file\":\"audit/ledger.jsonl\",\"line\":1}"
+      }
+    }
+  ]
+}

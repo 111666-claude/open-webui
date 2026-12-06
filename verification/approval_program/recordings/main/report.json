@@ -1,0 +1,79 @@
+{
+  "run_id": "run-main",
+  "program_id": "program-two-tools-main",
+  "status": "completed_with_denials",
+  "aborted": false,
+  "abort_reason": null,
+  "counts": {
+    "executed": 2,
+    "duplicate_suppressed": 2,
+    "denied": 1,
+    "failed": 0,
+    "not_run": 0
+  },
+  "outcomes": [
+    {
+      "index": 0,
+      "call_id": "call-001",
+      "tool": "read_record",
+      "fingerprint": "bd0ad560dda60f4abe61f718e205ad24e744919534292373bea119ab4c3b61ea",
+      "status": "executed",
+      "reason": null,
+      "duration_ms": 0.135,
+      "detail": {
+        "result_summary": "{\"content_sha256\":\"905d6b086e3b0f81\",\"path\":\"notes/welcome.txt\",\"text\":\"WELCOME-MARKER approval-gate uid9\\n\"}"
+      }
+    },
+    {
+      "index": 1,
+      "call_id": "call-002",
+      "tool": "append_audit",
+      "fingerprint": "bae7ce0df103f89644606ea17c200802be631617a69fe8b939992c11e70d43da",
+      "status": "executed",
+      "reason": null,
+      "duration_ms": 0.252,
+      "detail": {
+        "result_summary": "{\"entry_len\":34,\"file\":\"audit/ledger.jsonl\",\"line\":1}"
+      }
+    },
+    {
+      "index": 2,
+      "call_id": "call-003",
+      "tool": "append_audit",
+      "fingerprint": "565e1054f05f824d3350928be2d00c5dadba9f7de1a94eb49cfa8f0093682fb9",
+      "status": "denied",
+      "reason": "challenge_rejected",
+      "duration_ms": null,
+      "detail": {
+        "challenge_reason": "parameter_out_of_range",
+        "violations": [
+          "path='audit/../escape.txt' is outside the allowed parameter range (prefix 'audit')"
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "call_id": "call-001",
+      "tool": "read_record",
+      "fingerprint": "bd0ad560dda60f4abe61f718e205ad24e744919534292373bea119ab4c3b61ea",
+      "status": "duplicate_suppressed",
+      "reason": "already_executed",
+      "duration_ms": null,
+      "detail": {
+        "first_call_id": "call-001"
+      }
+    },
+    {
+      "index": 4,
+      "call_id": "call-004",
+      "tool": "read_record",
+      "fingerprint": "bd0ad560dda60f4abe61f718e205ad24e744919534292373bea119ab4c3b61ea",
+      "status": "duplicate_suppressed",
+      "reason": "already_executed",
+      "duration_ms": null,
+      "detail": {
+        "first_call_id": "call-001"
+      }
+    }
+  ]
+}

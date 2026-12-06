@@ -1,0 +1,42 @@
+{
+  "run_id": "run-timeout",
+  "program_id": "program-timeout",
+  "status": "aborted",
+  "aborted": true,
+  "abort_reason": "grant_expired",
+  "counts": {
+    "executed": 1,
+    "duplicate_suppressed": 0,
+    "denied": 1,
+    "failed": 0,
+    "not_run": 0
+  },
+  "outcomes": [
+    {
+      "index": 0,
+      "call_id": "t1",
+      "tool": "read_record",
+      "fingerprint": "bd0ad560dda60f4abe61f718e205ad24e744919534292373bea119ab4c3b61ea",
+      "status": "executed",
+      "reason": null,
+      "duration_ms": 0.117,
+      "detail": {
+        "result_summary": "{\"content_sha256\":\"905d6b086e3b0f81\",\"path\":\"notes/welcome.txt\",\"text\":\"WELCOME-MARKER approval-gate uid9\\n\"}"
+      }
+    },
+    {
+      "index": 1,
+      "call_id": "t2",
+      "tool": "append_audit",
+      "fingerprint": "a376b66f3dc22a720ea4d224a9bcdc69cbec51a7c5eceeef8ecebbf0c69f6a37",
+      "status": "denied",
+      "reason": "grant_expired",
+      "duration_ms": null,
+      "detail": {
+        "violations": [
+          "ttl deadline reached"
+        ]
+      }
+    }
+  ]
+}

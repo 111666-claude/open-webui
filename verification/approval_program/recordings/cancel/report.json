@@ -1,0 +1,52 @@
+{
+  "run_id": "run-cancel",
+  "program_id": "program-cancel",
+  "status": "aborted",
+  "aborted": true,
+  "abort_reason": "grant_cancelled",
+  "counts": {
+    "executed": 1,
+    "duplicate_suppressed": 0,
+    "denied": 1,
+    "failed": 0,
+    "not_run": 1
+  },
+  "outcomes": [
+    {
+      "index": 0,
+      "call_id": "k1",
+      "tool": "read_record",
+      "fingerprint": "bd0ad560dda60f4abe61f718e205ad24e744919534292373bea119ab4c3b61ea",
+      "status": "executed",
+      "reason": null,
+      "duration_ms": 0.122,
+      "detail": {
+        "result_summary": "{\"content_sha256\":\"905d6b086e3b0f81\",\"path\":\"notes/welcome.txt\",\"text\":\"WELCOME-MARKER approval-gate uid9\\n\"}"
+      }
+    },
+    {
+      "index": 1,
+      "call_id": "k2",
+      "tool": "append_audit",
+      "fingerprint": "a08a78ced3f9f9eb5243681523ca949939c10becf9ba49d5b4f395998ef3694b",
+      "status": "denied",
+      "reason": "grant_cancelled",
+      "duration_ms": null,
+      "detail": {
+        "violations": [
+          "user cancelled the program run"
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "call_id": "k3",
+      "tool": "read_record",
+      "fingerprint": "834de8e0a2ec30406263379f75147e10b5801ecf82328f26f9efac90c3711ec8",
+      "status": "not_run",
+      "reason": "run_aborted",
+      "duration_ms": null,
+      "detail": {}
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "scope-b",
+  "program_id": "program-scope",
+  "status": "completed_with_denials",
+  "aborted": false,
+  "abort_reason": null,
+  "counts": {
+    "executed": 0,
+    "duplicate_suppressed": 0,
+    "denied": 2,
+    "failed": 0,
+    "not_run": 0
+  },
+  "outcomes": [
+    {
+      "index": 0,
+      "call_id": "s1",
+      "tool": "read_record",
+      "fingerprint": "bd0ad560dda60f4abe61f718e205ad24e744919534292373bea119ab4c3b61ea",
+      "status": "denied",
+      "reason": "challenge_rejected",
+      "duration_ms": null,
+      "detail": {
+        "challenge_reason": "no_active_grant",
+        "violations": []
+      }
+    },
+    {
+      "index": 1,
+      "call_id": "s2",
+      "tool": "append_audit",
+      "fingerprint": "16d03cef138686060ddb573154e4266b6261136c3609032b2f946d6775fdfe0a",
+      "status": "denied",
+      "reason": "challenge_rejected",
+      "duration_ms": null,
+      "detail": {
+        "challenge_reason": "no_active_grant",
+        "violations": []
+      }
+    }
+  ]
+}
