@@ -1467,6 +1467,35 @@ class ChatTable:
 
             return message_files
 
+    async def append_message_sources_by_id_and_message_id(
+        self, id: str, message_id: str, sources: list[dict] | dict
+    ) -> list[dict] | None:
+        """Persist only the source entries newly emitted for a tool turn.
+
+        The socket event relay calls this for every ``source``/``citation``
+        event instead of reading the whole accumulated list and re-upserting
+        the message. Each call writes just its new payload (delta JSON append)
+        and content fingerprints make duplicate events and failed-then-retried
+        replays converge on a single ordered copy. The chat transaction takes
+        the same write lock as the other message updates, so concurrent source
+        events cannot lose each other's appends.
+        """
+        if isinstance(sources, dict):
+            sources = [sources]
+        if not isinstance(sources, list) or not sources:
+            return None
+
+        sources = [self._clean_null_bytes(source) for source in sources]
+        try:
+            async with self._chat_transaction(id) as (session, chat_item):
+                if chat_item is None:
+                    return None
+
+                return await ChatMessages.append_message_sources(message_id, id, sources, db=session)
+        except Exception:
+            log.exception('Failed to append sources to chat %s message %s', id, message_id)
+            return None
+
     async def insert_shared_chat_by_chat_id(self, chat_id: str, db: AsyncSession | None = None) -> ChatModel | None:
         """Create a shared snapshot for a chat. Returns the original chat with share_id set."""
         from open_webui.models.shared_chats import SharedChats

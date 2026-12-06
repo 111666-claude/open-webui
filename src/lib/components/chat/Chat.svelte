@@ -2105,11 +2105,18 @@
 
 						message.code_executions = message.code_executions;
 					} else {
-						// Regular source.
-						if (message?.sources) {
-							message.sources.push(data);
-						} else {
-							message.sources = [data];
+						// Regular source. Skip an exact duplicate of an event already
+						// applied (socket redelivery or tool-event replay) so the
+						// final chat save cannot persist the same source twice.
+						const sourceAlreadyPresent = (message?.sources ?? []).some((existing) =>
+							equal(existing, data)
+						);
+						if (!sourceAlreadyPresent) {
+							if (message?.sources) {
+								message.sources.push(data);
+							} else {
+								message.sources = [data];
+							}
 						}
 					}
 				} else if (type === 'notification') {

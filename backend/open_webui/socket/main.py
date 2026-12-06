@@ -1743,19 +1743,15 @@ async def get_event_emitter(request_info, update_db=True):
 
             elif event_type in ('source', 'citation'):
                 data = event_data.get('data', {})
-                if data.get('type') is None:
-                    sources = await Chats.get_message_metadata(chat_id, message_id, 'sources')
-                    if not isinstance(sources, list):
-                        sources = []
-                    sources.append(data)
-
-                    await Chats.upsert_message_to_chat_by_id_and_message_id(
+                if data.get('type') is None and isinstance(data, dict):
+                    # Append only this event's source. The model layer writes
+                    # just the new entry and deduplicates identical payloads,
+                    # so repeated tool events / retries never insert two copies
+                    # and write volume stays linear in the total source size.
+                    await Chats.append_message_sources_by_id_and_message_id(
                         chat_id,
                         message_id,
-                        {
-                            'sources': sources,
-                        },
-                        touch=False,
+                        data,
                     )
 
     if 'user_id' in request_info and 'chat_id' in request_info and 'message_id' in request_info:

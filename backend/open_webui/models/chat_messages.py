@@ -1,3 +1,5 @@
+import hashlib
+import json
 import os
 import time
 import uuid
@@ -9,6 +11,7 @@ from typing import Any, Optional
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from open_webui.internal.db import Base, get_async_db_context
+from open_webui.utils.json_codec import JSONCodec
 from open_webui.utils.response import normalize_usage
 from open_webui.utils.session_records import has_pending_tool_approval, normalize_tool_output, recorded_timestamp
 from pydantic import BaseModel, ConfigDict, field_validator
@@ -31,6 +34,7 @@ from sqlalchemy import (
     literal,
     or_,
     select,
+    text,
 )
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -339,6 +343,122 @@ class ChatMessageTable:
                 await session.commit()
             else:
                 await session.flush()
+
+    @staticmethod
+    def source_fingerprint(source: Any) -> str:
+        """Stable content hash that makes source appends idempotent.
+
+        Tool events can be redelivered or replayed after a failed write. The
+        canonical payload hash recognizes the same event without requiring a
+        client-supplied event id, so a retried replay converges on one copy.
+        """
+        try:
+            canonical = json.dumps(source, sort_keys=True, separators=(',', ':'), ensure_ascii=False, default=str)
+        except (TypeError, ValueError):
+            canonical = repr(source)
+        return hashlib.sha256(canonical.encode('utf-8')).hexdigest()
+
+    @staticmethod
+    def _source_append_sql(dialect_name: str) -> str:
+        """SQL that appends one JSON object to the ``sources`` array.
+
+        The new entry is bound as ``:entry`` (JSON text), so the UPDATE's
+        parameters carry only the new source instead of the accumulated list.
+        """
+        if dialect_name == 'sqlite':
+            # json_array_append is unavailable in some SQLite builds; setting
+            # the index at the current length is the equivalent JSON1 append.
+            return (
+                'UPDATE chat_message SET sources = json_set('
+                "COALESCE(sources, '[]'), "
+                "'$[' || json_array_length(COALESCE(sources, '[]')) || ']', "
+                'json(:entry)), updated_at = :now WHERE id = :cid'
+            )
+        if dialect_name in ('postgresql', 'postgres'):
+            return (
+                'UPDATE chat_message SET sources = CAST('
+                "COALESCE(sources::jsonb, '[]'::jsonb) "
+                '|| jsonb_build_array(CAST(:entry AS jsonb)) AS json), '
+                'updated_at = :now WHERE id = :cid'
+            )
+        if dialect_name == 'mysql':
+            return (
+                'UPDATE chat_message SET sources = JSON_ARRAY_APPEND('
+                "COALESCE(sources, JSON_ARRAY()), '$', CAST(:entry AS JSON)), "
+                'updated_at = :now WHERE id = :cid'
+            )
+        return ''
+
+    async def append_message_sources(
+        self,
+        message_id: str,
+        chat_id: str,
+        sources: list[dict],
+        db: Optional[AsyncSession] = None,
+    ) -> Optional[list[dict]]:
+        """Append only the new source entries to a message's ``sources`` column.
+
+        The current array is read once for ordering and dedup. Each genuinely
+        new entry is then added with a delta-only JSON append UPDATE whose
+        bound payload is just that entry, so persistent write volume grows
+        with the size of the newly added sources rather than the whole
+        accumulated list. Identical payloads (duplicate events, retries) are
+        skipped and emission order is preserved.
+
+        Returns the full ordered source list after the append, or ``None``
+        when the message row does not exist.
+        """
+        entries = [source for source in sources if isinstance(source, dict)]
+        if not entries:
+            return None
+
+        composite_id = f'{chat_id}-{message_id}'
+        async with nullcontext(db) if db is not None else get_async_db_context() as session:
+            current = await session.execute(select(ChatMessage.sources).where(ChatMessage.id == composite_id))
+            row = current.first()
+            if row is None:
+                return None
+
+            existing = row[0]
+            existing = existing if isinstance(existing, list) else []
+            seen = {self.source_fingerprint(source) for source in existing if isinstance(source, dict)}
+
+            added: list[dict] = []
+            for source in entries:
+                fingerprint = self.source_fingerprint(source)
+                if fingerprint in seen:
+                    continue
+                seen.add(fingerprint)
+                added.append(source)
+
+            merged = [*existing, *added]
+            if added:
+                now = int(time.time())
+                append_sql = self._source_append_sql(session.get_bind().dialect.name)
+                if append_sql:
+                    for source in added:
+                        await session.execute(
+                            text(append_sql),
+                            {
+                                'cid': composite_id,
+                                'now': now,
+                                'entry': JSONCodec.dumps(source, ensure_ascii=False),
+                            },
+                        )
+                else:
+                    # Unknown dialect: correct but full-column fallback.
+                    message = await session.get(ChatMessage, composite_id)
+                    if message is None:
+                        return None
+                    message.sources = merged
+                    message.updated_at = now
+
+            if db is None:
+                await session.commit()
+            else:
+                await session.flush()
+
+            return merged
 
     def insert_messages(self, chat_id: str, messages: dict[str, dict], db: AsyncSession) -> None:
         """Add a new chat's messages in the caller's transaction."""
