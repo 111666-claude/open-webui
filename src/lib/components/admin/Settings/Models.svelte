@@ -46,6 +46,7 @@
 	import ConfirmDialog from '$lib/components/common/ConfirmDialog.svelte';
 	import ManageModelsModal from './Models/ManageModelsModal.svelte';
 	import ModelDefaultsPanel from './Models/ModelDefaultsPanel.svelte';
+	import ApplyPinnedModelsModal from './Models/ApplyPinnedModelsModal.svelte';
 	import RouterModelsPanel from './Models/RouterModelsPanel.svelte';
 	import ModelMenu from '$lib/components/admin/Settings/Models/ModelMenu.svelte';
 	import EllipsisHorizontal from '$lib/components/icons/EllipsisHorizontal.svelte';
@@ -104,6 +105,7 @@
 	let showManageModal = false;
 	let showResetModal = false;
 	let showDeleteModal = false;
+	let showApplyPinnedModelsModal = false;
 	let modelToDelete: ModelListItem | null = null;
 	let savingModelOrder = false;
 	let savingModelsSettings = false;
@@ -770,6 +772,8 @@
 
 <ManageModelsModal bind:show={showManageModal} />
 
+<ApplyPinnedModelsModal bind:show={showApplyPinnedModelsModal} />
+
 {#if models !== null}
 	{#if selectedModelId === null}
 		<div class="flex h-full min-h-0 flex-col text-sm">
@@ -915,6 +919,21 @@
 											<Download className="size-3.5" />
 											<div class="flex items-center">
 												{$i18n.t('settings.admin.models.exportModels.label')}
+											</div>
+										</button>
+
+										<hr class="mx-1 my-0.5 border-base-100 dark:border-base-800" />
+
+										<button
+											class="flex h-[1.6875rem] w-full cursor-pointer select-none items-center gap-2 rounded-xl bg-transparent px-2 text-[0.8125rem] hover:text-base-900 dark:hover:text-base-100"
+											type="button"
+											on:click={() => {
+												showApplyPinnedModelsModal = true;
+											}}
+										>
+											<Pin className="size-3.5" />
+											<div class="flex items-center">
+												{$i18n.t('Apply Default Pinned Models')}
 											</div>
 										</button>
 									{/if}

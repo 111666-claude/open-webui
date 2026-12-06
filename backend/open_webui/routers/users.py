@@ -1,26 +1,30 @@
 from __future__ import annotations
 
+import asyncio
 import base64
 import logging
 import time
 from collections import Counter
 from copy import deepcopy
 from datetime import datetime, timedelta
-from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, Response, StreamingResponse
 from open_webui.config import DEFAULT_USER_PERMISSIONS
 from open_webui.constants import ERROR_MESSAGES
-from open_webui.events import EVENTS, publish_event
 from open_webui.env import ENABLE_PROFILE_IMAGE_URL_FORWARDING, PROFILE_IMAGE_ALLOWED_MIME_TYPES, STATIC_DIR
+from open_webui.events import EVENTS, publish_event
 from open_webui.internal.db import get_async_session
+from open_webui.models.access_grants import AccessGrants
 from open_webui.models.auths import ApiKey, Auths
-from open_webui.models.config import Config
 from open_webui.models.chat_messages import ChatMessages
 from open_webui.models.chats import Chats
+from open_webui.models.config import Config
 from open_webui.models.groups import Groups
+from open_webui.models.knowledge import Knowledges
+from open_webui.models.models import Models
 from open_webui.models.oauth_sessions import OAuthSessions
+from open_webui.models.tools import Tools
 from open_webui.models.users import (
     InterfaceSettings,
     UserGroupIdsListResponse,
@@ -28,16 +32,11 @@ from open_webui.models.users import (
     UserInfoListResponse,
     UserInfoResponse,
     UserModel,
-    UserRoleUpdateForm,
     Users,
     UserSettings,
     UserStatus,
     UserUpdateForm,
 )
-from open_webui.models.access_grants import AccessGrants
-from open_webui.models.knowledge import Knowledges
-from open_webui.models.models import Models
-from open_webui.models.tools import Tools
 from open_webui.utils.access_control import fill_missing_permissions, get_permissions, has_permission
 from open_webui.utils.auth import (
     create_api_key,
@@ -339,7 +338,7 @@ class UserUsageToolEntry(BaseModel):
 
 
 class UserUsageInsights(BaseModel):
-    most_used_model: Optional[str] = None
+    most_used_model: str | None = None
     average_tokens_per_chat: float = 0
     average_messages_per_active_day: float = 0
     user_message_share: float = 0
@@ -473,7 +472,162 @@ async def get_default_user_permissions_defaults(user=Depends(get_admin_user)):
     }
 
 
-# Get User Settings By Session User
+# Apply Default Pinned Models
+#
+# Admin-only propagation of ui.default_pinned_models into every account's
+# ui.pinnedModels. Accounts that never customized their sidebar already follow
+# the default at read time (see the pinnedModels store), so this only matters
+# for accounts with an explicit list; normal login/settings paths never call it,
+# which keeps personal reordering safe between runs.
+
+
+APPLY_PINNED_MODELS_MAX_RETRIES = 2
+
+
+def _current_pinned_models(user_settings) -> list[str] | None:
+    """The account's explicit pinned list, or None when it still follows the default."""
+    if user_settings is None:
+        return None
+    if hasattr(user_settings, 'model_dump'):
+        user_settings = user_settings.model_dump()
+    if not isinstance(user_settings, dict):
+        return None
+    ui_settings = user_settings.get('ui')
+    if not isinstance(ui_settings, dict) or 'pinnedModels' not in ui_settings:
+        return None
+    pinned_models = ui_settings.get('pinnedModels')
+    return list(pinned_models) if isinstance(pinned_models, list) else []
+
+
+async def _visible_model_ids(request: Request, target_user, db: AsyncSession) -> set[str]:
+    """Models the account can actually pick, mirroring /api/models and the sidebar store."""
+    from open_webui.utils.models import get_all_models, get_filtered_models
+
+    models = await get_all_models(request, user=target_user)
+    models = await get_filtered_models(list(models), target_user, db=db)
+    return {model['id'] for model in models if not ((model.get('info') or {}).get('meta') or {}).get('hidden', False)}
+
+
+async def _apply_pinned_models_for_user(
+    request: Request,
+    target_user,
+    default_pinned_models: list[str],
+    db: AsyncSession,
+) -> dict:
+    """Compute and persist one account's filtered list. Raises so the caller can retry."""
+    visible_ids = await _visible_model_ids(request, target_user, db)
+    target_pinned_models = [model_id for model_id in default_pinned_models if model_id in visible_ids]
+
+    current = _current_pinned_models(target_user.settings)
+    if current is not None and current == target_pinned_models:
+        return {'user_id': target_user.id, 'status': 'skipped', 'pinned_models': current}
+
+    updated = await Users.update_user_settings_by_id(
+        target_user.id,
+        {'ui': {'pinnedModels': target_pinned_models}},
+        db=db,
+    )
+    if updated is None:
+        raise Exception('User not found')
+
+    await publish_event(
+        request,
+        EVENTS.USER_SETTINGS_UPDATED,
+        actor=target_user,
+        subject_id=target_user.id,
+    )
+    return {'user_id': target_user.id, 'status': 'updated', 'pinned_models': target_pinned_models}
+
+
+class ApplyPinnedModelsForm(BaseModel):
+    stream: bool = False
+    include_admins: bool = True
+
+
+async def _apply_pinned_models_with_retry(
+    request: Request,
+    target_user,
+    default_pinned_models: list[str],
+    db: AsyncSession,
+) -> dict:
+    """Run one account's update, retrying transient failures before giving up."""
+    last_error = None
+    for attempts in range(1, APPLY_PINNED_MODELS_MAX_RETRIES + 2):
+        try:
+            outcome = await _apply_pinned_models_for_user(request, target_user, default_pinned_models, db)
+            return {**outcome, 'attempts': attempts}
+        except Exception as e:
+            last_error = str(e)
+            if attempts <= APPLY_PINNED_MODELS_MAX_RETRIES:
+                await asyncio.sleep(0.2 * attempts)
+    return {'user_id': target_user.id, 'status': 'failed', 'error': last_error, 'attempts': attempts}
+
+
+@router.post('/pinned-models/apply')
+async def apply_default_pinned_models(
+    request: Request,
+    form_data: ApplyPinnedModelsForm,
+    admin_user=Depends(get_admin_user),
+    db: AsyncSession = Depends(get_async_session),
+):
+    from open_webui.utils.json_codec import JSONCodec
+
+    default_pinned_models = [
+        model_id for model_id in (await Config.get('ui.default_pinned_models') or '').split(',') if model_id
+    ]
+
+    result = await Users.get_users(db=db)
+    target_users = [
+        user for user in result['users'] if user.role == 'user' or (form_data.include_admins and user.role == 'admin')
+    ]
+    total = len(target_users)
+    started_at = time.time()
+
+    async def run():
+        stats = Counter()
+        failures = []
+        for index, target_user in enumerate(target_users):
+            outcome = await _apply_pinned_models_with_retry(request, target_user, default_pinned_models, db)
+            stats[outcome['status']] += 1
+            if outcome['status'] == 'failed':
+                failures.append({'user_id': target_user.id, 'error': outcome.get('error')})
+            yield {'index': index + 1, 'total': total, **outcome}
+
+        summary = {
+            'total': total,
+            'updated': stats['updated'],
+            'skipped': stats['skipped'],
+            'failed': stats['failed'],
+            'failures': failures,
+            'default_pinned_models': default_pinned_models,
+            'elapsed_seconds': round(time.time() - started_at, 3),
+        }
+        await publish_event(
+            request,
+            EVENTS.USER_SETTINGS_UPDATED,
+            actor=admin_user,
+            subject_id='pinned-models',
+            subject_type='config',
+            data=summary,
+        )
+        yield {'type': 'done', **summary}
+
+    if not form_data.stream:
+        summary = None
+        async for event in run():
+            if event.get('type') == 'done':
+                summary = event
+        return summary
+
+    async def event_stream():
+        try:
+            async for event in run():
+                yield f'data: {JSONCodec.dumps(event)}\n\n'
+        except Exception as e:
+            log.exception('apply_default_pinned_models stream failed')
+            yield f'data: {JSONCodec.dumps({"type": "error", "error": str(e)})}\n\n'
+
+    return StreamingResponse(event_stream(), media_type='text/event-stream')
 
 
 @router.get('/user/settings', response_model=UserSettings | None)
@@ -689,9 +843,9 @@ async def update_user_info_by_session_user(  # PATCH-style merge
 
 @router.get('/usage', response_model=UserUsageResponse)
 async def get_user_usage_by_session_user(
-    days: Optional[int] = Query(None, ge=7, le=732),
-    start_date: Optional[int] = Query(None),
-    end_date: Optional[int] = Query(None),
+    days: int | None = Query(None, ge=7, le=732),
+    start_date: int | None = Query(None),
+    end_date: int | None = Query(None),
     user=Depends(get_verified_user),
     db: AsyncSession = Depends(get_async_session),
 ):
@@ -862,7 +1016,7 @@ async def get_user_profile_image_by_id(user_id: str, user=Depends(get_verified_u
                             'X-Content-Type-Options': 'nosniff',
                         },
                     )
-                except Exception as e:
+                except Exception:
                     pass
         return FileResponse(f'{STATIC_DIR}/user.png')
     else:

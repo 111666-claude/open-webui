@@ -784,3 +784,53 @@ export const deleteUserAPIKeyById = async (token: string, userId: string) => {
 	if (!response.ok) throw new Error(result.detail || 'Failed to delete API key');
 	return result;
 };
+
+export type PinnedModelsApplyEvent = {
+	type?: 'done' | 'error';
+	index?: number;
+	total?: number;
+	user_id?: string;
+	status?: 'updated' | 'skipped' | 'failed';
+	pinned_models?: string[];
+	attempts?: number;
+	error?: string;
+	updated?: number;
+	skipped?: number;
+	failed?: number;
+	failures?: { user_id: string; error: string }[];
+	default_pinned_models?: string[];
+	elapsed_seconds?: number;
+};
+
+// Admin-only: propagate the current default pinned model list to every account,
+// filtered by each account's own model visibility. Streams per-user progress.
+export const applyDefaultPinnedModels = async (
+	token: string,
+	options: { includeAdmins?: boolean; signal?: AbortSignal } = {}
+): Promise<Response> => {
+	const response = await fetch(`${WEBUI_API_BASE_URL}/users/pinned-models/apply`, {
+		method: 'POST',
+		headers: {
+			'Content-Type': 'application/json',
+			Accept: 'text/event-stream',
+			Authorization: `Bearer ${token}`
+		},
+		body: JSON.stringify({
+			stream: true,
+			include_admins: options.includeAdmins ?? true
+		}),
+		signal: options.signal
+	});
+
+	if (!response.ok || !response.body) {
+		let detail = 'Failed to apply default pinned models';
+		try {
+			detail = (await response.json())?.detail ?? detail;
+		} catch {
+			// keep the generic message when the error body is not JSON
+		}
+		throw new Error(detail);
+	}
+
+	return response;
+};
